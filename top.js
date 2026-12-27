@@ -87,6 +87,9 @@
     });
   })();
 
+  /* お知らせ：日時をすぎたら消す */
+  document.querySelectorAll(".news[data-until]").forEach(n => { n.hidden = Date.now() > Date.parse(n.dataset.until); });
+
   /* Instagram：insta.json の投稿・リールを横スライドで見せる（空なら非表示のまま） */
   (async function(){
     const sec = document.getElementById("instagram");
@@ -96,7 +99,7 @@
       const res = await fetch("insta.json", {cache: "no-cache"});
       if (res.ok) data = await res.json();
     } catch (e) {}
-    /* 投稿のURLだけを取り出す（共有用の ?igsh=… などは外す）。video があれば、その動画をHPで直接流す */
+    /* 投稿のURLだけを取り出す（共有用の ?igsh=… などは外す）。thumb は表紙の絵。video があれば、押したときに大きく開いて流す */
     const posts = (data.posts || []).map(p => {
       const o = typeof p === "string" ? {url: p} : (p || {});
       const m = String(o.url).match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reels?|tv)\/([\w-]+)/);
@@ -108,15 +111,30 @@
     const esc = t => String(t || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     const en = document.documentElement.lang === "en";
     const open = L.instaOpen || "Instagram";
-    track.innerHTML = posts.map(p => {
+    track.innerHTML = posts.map((p, i) => {
       const title = esc(en && p.title_en || p.title);
-      return `<div class="insta-item">` + (p.video
-        ? `<div class="insta-video"><video controls playsinline preload="none" src="${esc(p.video)}" poster="${esc(p.poster)}" aria-label="${title}"></video><div class="body"><h3>${title}</h3><a href="${p.url}" target="_blank" rel="noopener">${open}</a></div></div>`
-        : `<blockquote class="instagram-media" data-instgrm-permalink="${p.url}" data-instgrm-version="14"><a href="${p.url}" target="_blank" rel="noopener">${open}</a></blockquote>`) + `</div>`;
+      const pic = p.thumb ? `<img src="${esc(p.thumb)}" alt="" width="640" height="480" loading="lazy">` : "";
+      const text = `<b>${title || open}</b>`;
+      return p.video
+        ? `<button type="button" class="insta-item" data-i="${i}"><span class="insta-pic insta-play">${pic}</span>${text}</button>`
+        : `<a class="insta-item" href="${p.url}" target="_blank" rel="noopener"><span class="insta-pic">${pic}</span>${text}</a>`;
     }).join("");
-    /* 1本を再生したら、ほかの動画は止める */
-    const vs = [...track.querySelectorAll("video")];
-    vs.forEach(v => v.addEventListener("play", () => vs.forEach(o => { if (o !== v) o.pause(); })));
+    /* 表紙を押すと、動画を大きく開く。閉じると止まる */
+    const box = document.createElement("dialog");
+    box.className = "insta-box";
+    box.innerHTML = `<button type="button" class="insta-close" aria-label="${en ? "Close" : "閉じる"}">×</button><video controls playsinline></video><p><b></b><a target="_blank" rel="noopener">${open}</a></p>`;
+    document.body.appendChild(box);
+    const video = box.querySelector("video");
+    track.addEventListener("click", e => {
+      const b = e.target.closest("[data-i]");
+      if (!b) return;
+      const p = posts[b.dataset.i], title = en && p.title_en || p.title || "";
+      video.src = p.video; video.setAttribute("aria-label", title);
+      box.querySelector("b").textContent = title; box.querySelector("a").href = p.url;
+      box.showModal(); video.play().catch(() => {});
+    });
+    box.addEventListener("click", e => { if (e.target === box || e.target.closest(".insta-close")) box.close(); });
+    box.addEventListener("close", () => { video.pause(); video.removeAttribute("src"); video.load(); });
     const more = document.getElementById("instaMore");
     if (/^[\w.]+$/.test(data.account || "")) more.href = `https://www.instagram.com/${data.account}/`;
     else more.hidden = true, more.style.display = "none";
@@ -129,24 +147,11 @@
       prev.disabled = track.scrollLeft < 4;
       next.disabled = track.scrollLeft > max - 4;
     };
-    const move = dir => track.scrollBy({left: dir * (track.firstElementChild.offsetWidth + 24),
+    const move = dir => track.scrollBy({left: dir * (track.firstElementChild.offsetWidth + 18),
       behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
     prev.addEventListener("click", () => move(-1));
     next.addEventListener("click", () => move(1));
     track.addEventListener("scroll", update, {passive: true});
     addEventListener("resize", update); update();
-
-    /* 埋め込み用の部品は、コーナーが近づいてから読み込む */
-    if (!track.querySelector(".instagram-media")) return;
-    const load = () => {
-      const s = document.createElement("script");
-      s.async = true; s.src = "https://www.instagram.com/embed.js";
-      document.body.appendChild(s);
-    };
-    if (!("IntersectionObserver" in window)) return load();
-    const near = new IntersectionObserver(es => {
-      if (es.some(e => e.isIntersecting)) { near.disconnect(); load(); }
-    }, {rootMargin: "600px 0px"});
-    near.observe(sec);
   })();
 })();

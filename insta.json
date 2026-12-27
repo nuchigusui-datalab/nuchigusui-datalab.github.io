@@ -2,19 +2,45 @@
   "account": "nuchigusui.datalab",
   "posts": [
     {
+      "url": "https://www.instagram.com/reel/Dhc_iDACGCy/",
+      "video": "videos/shicchi-tanken.mp4",
+      "thumb": "videos/thumb-shicchi.jpg",
+      "title": "シルクティーダの しっち たんけん！",
+      "title_en": "Silktida's Wetland Adventure (in Japanese)"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DhYBWXhCMuB/",
+      "video": "videos/eto-sagashi.mp4",
+      "thumb": "videos/thumb-eto-sagashi.jpg",
+      "title": "シルクティーダの えと さがし！",
+      "title_en": "Silktida's Zodiac Search (in Japanese)"
+    },
+    {
+      "url": "https://www.instagram.com/reel/DhXYCZsiLo3/",
+      "video": "https://shimakagaku.github.io/videos/eto-quiz.mp4",
+      "thumb": "videos/thumb-eto-quiz.jpg",
+      "title": "しまの かがく えとクイズ",
+      "title_en": "Island Science Zodiac Quiz (in Japanese)"
+    },
+    {
       "url": "https://www.instagram.com/reel/DhVSISYif1K/",
       "video": "videos/beniimo-kamishibai.mp4",
-      "poster": "videos/beniimo-kamishibai.jpg",
+      "thumb": "videos/thumb-beniimo.jpg",
       "title": "べにくんといもちゃんの かがくかみしばい",
       "title_en": "Beni-kun and Imo-chan's Science Picture Show (in Japanese)"
     },
     {
       "url": "https://www.instagram.com/reel/DhTU1PdCJ3W/",
       "video": "videos/kobo-no-puku-movie.mp4",
-      "poster": "videos/kobo-no-puku-movie.jpg",
+      "thumb": "videos/thumb-kobo.jpg",
       "title": "こうぼの プクと ふしぎな あわ",
       "title_en": "Puku the Yeast and the Mysterious Bubbles (in Japanese)"
     },
-    "https://www.instagram.com/p/DhTTAnznzlx/"
+    {
+      "url": "https://www.instagram.com/p/DhTTAnznzlx/",
+      "thumb": "videos/thumb-lab.jpg",
+      "title": "ぬちぐすいデータラボの紹介",
+      "title_en": "About Nuchigusui Data Lab (in Japanese)"
+    }
   ]
 }

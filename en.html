@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="top.css?v=16">
+<link rel="stylesheet" href="top.css?v=18">
 <link rel="icon" href="logo-mark.png?v=28" type="image/png">
 </head>
 <body>
@@ -62,6 +62,15 @@
 
 <!-- アイコンが流れる帯 -->
 <div class="band" aria-hidden="true"><div class="band-track" id="band1"></div></div>
+
+<!-- お知らせ：data-until の日時をすぎると自動で消えます -->
+<section class="news" data-until="2026-12-29T16:00:00+09:00" aria-label="News">
+  <div class="wrap"><div class="news-card">
+    <p class="news-date"><small>News</small><b>Dec 29</b> (Tue) 14:00–16:00</p>
+    <div class="news-body"><h2>“What Is Yeast?” A mini science class for families</h2><p>A gentle introduction to how bread and beer are made and the wonders of fermentation (in Japanese). At Ukishima Brewing, 3F Suijo Tenpo Dai-ni Gaiku, 3-3-1 Makishi, Naha. Free to join; please order a drink.</p><p class="news-note">For people with ties to Naha City; families welcome | Host: I Labs, Yuki Sakihara | With: Ukishima Brewing and SHOKO of Nuchigusui Data Lab</p></div>
+    <a class="news-go" href="https://www.instagram.com/p/DhXcrQYB89B/" target="_blank" rel="noopener">Details and sign-up (Instagram)</a>
+  </div></div>
+</section>
 
 <!-- メッセージ -->
 <section class="sec" id="message">
@@ -164,7 +173,6 @@
     </div>
     <div class="insta-track" id="instaTrack" tabindex="0" role="region" aria-label="Posts and reels on Instagram"></div>
     <a class="arrow-link" id="instaMore" target="_blank" rel="noopener">See more on Instagram</a>
-    <p class="insta-note">Posts are shown using the embed feature of Instagram (Meta). Viewing them sends browsing information to Meta.</p>
   </div>
 </section>
 
@@ -222,6 +230,6 @@ window.TOP_LANG = {
   menuOpen: "Open menu", menuClose: "Close menu"
 };
 </script>
-<script src="top.js?v=3"></script>
+<script src="top.js?v=5"></script>
 </body>
 </html>

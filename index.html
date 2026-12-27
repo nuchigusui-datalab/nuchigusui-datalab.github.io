@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="top.css?v=16">
+<link rel="stylesheet" href="top.css?v=18">
 <link rel="icon" href="logo-mark.png?v=28" type="image/png">
 </head>
 <body>
@@ -62,6 +62,15 @@
 
 <!-- アイコンが流れる帯 -->
 <div class="band" aria-hidden="true"><div class="band-track" id="band1"></div></div>
+
+<!-- お知らせ：data-until の日時をすぎると自動で消えます -->
+<section class="news" data-until="2026-12-29T16:00:00+09:00" aria-label="お知らせ">
+  <div class="wrap"><div class="news-card">
+    <p class="news-date"><small>お知らせ</small><b>12/29</b>（火）14:00〜16:00</p>
+    <div class="news-body"><h2>親子でたのしく学べる！「酵母ってなに？」ミニ科学講座</h2><p>パンやビールができるしくみと、発酵のふしぎをやさしく紹介します。会場は浮島ブルーイング（那覇市牧志3-3-1 水上店舗第二街区3F）。参加無料、ドリンクのご注文をお願いします。</p><p class="news-note">対象：那覇市にゆかりのある方（親子も歓迎）｜主催：（株）I Labs 崎原有希さん｜協力：浮島ブルーイング、ぬちぐすいデータラボ SHOKO</p></div>
+    <a class="news-go" href="https://www.instagram.com/p/DhXcrQYB89B/" target="_blank" rel="noopener">くわしく・申し込み（Instagram）</a>
+  </div></div>
+</section>
 
 <!-- メッセージ -->
 <section class="sec" id="message">
@@ -164,7 +173,6 @@
     </div>
     <div class="insta-track" id="instaTrack" tabindex="0" role="region" aria-label="Instagramの投稿と動画"></div>
     <a class="arrow-link" id="instaMore" target="_blank" rel="noopener">Instagramをもっと見る</a>
-    <p class="insta-note">投稿の表示には、Instagram（Meta社）の埋め込み機能を利用しています。表示すると、閲覧の情報がMeta社に送られます。</p>
   </div>
 </section>
 
@@ -222,6 +230,6 @@ window.TOP_LANG = {
   menuOpen: "メニューを開く", menuClose: "メニューを閉じる"
 };
 </script>
-<script src="top.js?v=3"></script>
+<script src="top.js?v=5"></script>
 </body>
 </html>
