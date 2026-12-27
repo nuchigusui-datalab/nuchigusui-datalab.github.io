@@ -293,6 +293,23 @@ document.getElementById("mapLabel").textContent = T.mapLabel;
 
 /* 保存 */
 var KEY = "nuchigusuiIslandHop.v1";
+/* 前のアドレス（yuimaru-fasting.github.io）の記録を受け取り、もとのページへ進む。ここに記録があるときは上書きしない */
+(function(){
+  var m = /^#move=([^&]+)&next=([\w-]*(?:\.html)?)(#[\w-]*)?$/.exec(location.hash);
+  if (!m) return;
+  try {
+    if (!localStorage.getItem(KEY)){
+      var o = JSON.parse(decodeURIComponent(m[1])), D = /^\d{4}-\d\d-\d\d$/, n = {recs:[], days:{}, bingo:{date:"", on:[]}};
+      var kg = function(v){ return typeof v === "number" && v >= 25 && v <= 300; };
+      if (kg(o.start)) n.start = o.start;
+      (o.recs || []).forEach(function(r){ if (r && D.test(r.d) && kg(r.w)) n.recs.push({d:r.d, w:r.w}); });
+      Object.keys(o.days || {}).forEach(function(k){ if (D.test(k) && o.days[k] > 0) n.days[k] = Math.floor(+o.days[k]); });
+      if (o.bingo && D.test(o.bingo.date)) n.bingo = {date:o.bingo.date, on:(o.bingo.on || []).filter(function(i){ return typeof i === "number"; })};
+      localStorage.setItem(KEY, JSON.stringify(n));
+    }
+  } catch(e){}
+  location.replace("./" + m[2] + (m[3] || ""));
+})();
 var S;
 try { S = JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ S = {}; }
 S.recs = S.recs || []; S.days = S.days || {}; S.bingo = S.bingo || {date:"", on:[]};
