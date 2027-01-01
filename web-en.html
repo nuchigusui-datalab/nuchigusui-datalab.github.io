@@ -29,6 +29,9 @@
 <link rel="stylesheet" href="white.css">
 <style>
   /* Plans */
+  .plans4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:1080px){.plans4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:620px){.plans4{grid-template-columns:1fr}}
   .plan .price{font-size:34px;font-weight:900;color:var(--umi-deep);line-height:1.2;margin:4px 0 2px}
   .plan .price small{font-size:14px;font-weight:700;color:var(--hai);margin-left:4px}
   .plan p{flex:none}
@@ -184,7 +187,19 @@
       <h2>Plans</h2>
       <p>All prices include tax (Japanese yen)</p>
     </div>
-    <div class="cards">
+    <div class="cards plans4">
+      <div class="card plan">
+        <span class="tag">For people I know only</span>
+        <h3>Event</h3>
+        <p class="price">Free</p>
+        <p class="for">A page to announce your event</p>
+        <ul>
+          <li>1 page only for each event</li>
+          <li>Works on phones and computers</li>
+          <li>1 round of changes</li>
+          <li>Live in about 2–3 days</li>
+        </ul>
+      </div>
       <div class="card plan">
         <span class="tag">Start with one page</span>
         <h3>Light</h3>

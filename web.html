@@ -29,6 +29,9 @@
 <link rel="stylesheet" href="white.css">
 <style>
   /* 料金プラン */
+  .plans4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:1080px){.plans4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:620px){.plans4{grid-template-columns:1fr}}
   .plan .price{font-size:34px;font-weight:900;color:var(--umi-deep);line-height:1.2;margin:4px 0 2px}
   .plan .price small{font-size:14px;font-weight:700;color:var(--hai);margin-left:4px}
   .plan p{flex:none}
@@ -184,7 +187,19 @@
       <h2>料金プラン</h2>
       <p>金額はすべて税込みです</p>
     </div>
-    <div class="cards">
+    <div class="cards plans4">
+      <div class="card plan">
+        <span class="tag">知り合いの方のみ</span>
+        <h3>イベント</h3>
+        <p class="price">0<small>円（無料）</small></p>
+        <p class="for">イベントの案内ページに</p>
+        <ul>
+          <li>1つのイベントにつき、1ページのみ</li>
+          <li>スマホ・パソコンに対応</li>
+          <li>修正 1回まで</li>
+          <li>公開まで 約2〜3日</li>
+        </ul>
+      </div>
       <div class="card plan">
         <span class="tag">まずは1ページから</span>
         <h3>ライト</h3>
